@@ -19,12 +19,12 @@ export default function Page() {
     <main>
       <Navbar />
       <Hero />
+      <Portfolio />
       <Collection />
       <Experience />
       <Impact />
       <Skills />
       <Education />
-      <Portfolio />
       <div className="bg-charcoal px-6 pb-24"><MagazineCard locale={lang} /></div>
       <About />
       <Contact />
