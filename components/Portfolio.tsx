@@ -1,73 +1,27 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { X } from 'lucide-react';
-import { Reveal } from './Reveal';
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { useLang } from '@/lib/i18n';
-import { portfolio } from '@/lib/data';
+import { Reveal } from './Reveal';
 
-export default function Portfolio() {
-  const { t } = useLang();
-  const [open, setOpen] = useState<number | null>(null);
-  const reduce = useReducedMotion();
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(null);
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
-
-  return (
-    <section id="portfolio" className="bg-charcoal py-28 text-ivory">
-      <div className="mx-auto max-w-7xl px-6">
-        <Reveal>
-          <p className="text-xs uppercase tracking-widest2 text-taupe">{t.portfolioSec.eyebrow}</p>
-          <h2 className="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl">{t.portfolioSec.title}</h2>
-          <p className="mt-4 max-w-lg text-sm text-ivory/60">{t.portfolioSec.sub}</p>
-        </Reveal>
-
-        <div className="mt-16 columns-2 gap-4 sm:columns-3 lg:columns-4 [&>*]:mb-4">
-          {portfolio.map((img, i) => (
-            <Reveal key={img.src} delay={(i % 4) * 60}>
-              <button onClick={() => setOpen(i)} className="group block w-full overflow-hidden">
-                <img
-                  src={img.src}
-                  alt={img.alt}
-                  loading="lazy"
-                  className="w-full transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-              </button>
-            </Reveal>
-          ))}
+export default function Portfolio(){
+  const { ar }=useLang();
+  return <section id="portfolio" className="bg-ivory py-20 sm:py-28 text-charcoal scroll-mt-20">
+    <div className="mx-auto max-w-7xl px-6">
+      <Reveal>
+        <div className="flex flex-wrap items-end justify-between gap-8 border-b border-charcoal/15 pb-6">
+          <div>
+            <p className="mb-4 text-sm font-medium text-charcoal/60">{ar?'محفظة الأعمال الإبداعية':'Creative portfolio'}</p>
+            <h2 className="max-w-3xl text-5xl font-semibold leading-tight tracking-tight sm:text-7xl">{ar?'أفكار تتحوّل إلى تجارب بصرية.':'Ideas made visible.'}</h2>
+          </div>
+          <Link href="/work" className="inline-flex items-center gap-4 rounded-full bg-[#293e30] px-6 py-3 text-sm font-medium text-white hover:bg-charcoal">{ar?'استكشف محفظة الأعمال':'Explore portfolio'}<ArrowUpRight size={19}/></Link>
         </div>
+      </Reveal>
+      <div className="mt-7 grid gap-5 md:grid-cols-2">
+        {[{img:'a-hero.webp', name:'AYWISE', label: ar?'هوية عطر تصوّرية':'Concept fragrance identity'},{img:'c-bamboo-nature.webp',name:'COCOONZ',label:ar?'مفهوم إعلاني مستقل':'Independent advertising concept'}].map((w,i)=><Reveal key={w.name} delay={i*80}><Link href="/work" className="group block"><div className="relative aspect-[1.4] overflow-hidden bg-[#25372d]"><img loading="lazy" src={'/ayman-magazine/assets/images/'+w.img} alt={w.name+' — '+w.label} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"/><span className="absolute end-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-ivory text-charcoal"><ArrowUpRight size={20}/></span></div><div className="flex items-center justify-between gap-3 border-b border-charcoal/15 py-4"><h3 className="text-xl font-semibold">{w.name}</h3><p className="text-sm text-charcoal/60">{w.label}</p></div></Link></Reveal>)}
       </div>
-
-      <AnimatePresence>
-        {open !== null && (
-          <motion.div
-            className="fixed inset-0 z-[60] flex items-center justify-center bg-charcoal/95 p-6"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setOpen(null)}
-          >
-            <button className="absolute end-6 top-6 text-ivory/70 hover:text-ivory" aria-label="Close">
-              <X size={28} />
-            </button>
-            <motion.img
-              src={portfolio[open].src}
-              alt={portfolio[open].alt}
-              onClick={(e) => e.stopPropagation()}
-              initial={reduce ? false : { scale: 0.92, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="max-h-[85vh] max-w-full object-contain"
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </section>
-  );
+      <div className="mt-7 flex flex-wrap items-center justify-between gap-4 text-sm"><p className="text-charcoal/60">{ar?'20 عملًا بصريًا · 13 مشروعًا ومجموعة':'20 visual works · 13 projects & collections'}</p><Link href="/portfolio" className="inline-flex items-center gap-2 underline-offset-4 hover:underline">{ar?'المجلة الإبداعية الكاملة':'Full creative magazine'}<ArrowUpRight size={16}/></Link></div>
+    </div>
+  </section>
 }
