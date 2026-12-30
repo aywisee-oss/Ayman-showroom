@@ -81,7 +81,7 @@ export default function WorkPage() {
       <span className={styles.cardInfo}>
         <span className={styles.cardCat}>{cats[p.category][lang]} · {kinds[p.kind][lang]}</span>
         <span className={styles.cardTitle}>{p.title[lang]}</span>
-        <span className={styles.cardMeta}>{p.images.length} {t.images}</span>
+        <span className={styles.cardMeta}>{ar ? (p.images.length===1 ? 'صورة واحدة' : p.images.length+' صور') : (p.images.length===1 ? '1 work' : p.images.length+' works')}</span>
       </span>
     </button>;
   }
@@ -111,7 +111,7 @@ export default function WorkPage() {
       <section id="selected" className={styles.selected}>
         <div className={styles.sectionHeading}>
           <h2>{t.selected}</h2>
-          <p>{filtered.length} {t.count} · {pieces} {t.pieces}</p>
+          <p aria-live="polite">{ar ? (filtered.length===1 ? 'مشروع واحد' : filtered.length+' مشروعًا / مجموعة') : (filtered.length===1 ? '1 project' : filtered.length+' projects & collections')} · {ar ? (pieces===1 ? 'عمل بصري واحد' : pieces+' عملًا بصريًا') : (pieces===1 ? '1 visual work' : pieces+' visual works')}</p>
         </div>
         <div className={styles.filters} aria-label={t.selected}>
           <button type="button" aria-pressed={filter==='all'} onClick={()=>setFilter('all')}>{t.all}</button>
